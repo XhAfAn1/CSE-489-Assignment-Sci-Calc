@@ -1,0 +1,1156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1B1B1D"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <LinearLayout
+        android:id="@+id/row_header"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/row_display"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_chainStyle="spread"
+        app:layout_constraintVertical_weight="5">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CASIO"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.05" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="fx-991CW"
+                android:textColor="#B0B0B0"
+                android:textSize="12sp"
+                android:textStyle="italic" />
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/row_display"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:cardBackgroundColor="#E1E5C7"
+        app:cardCornerRadius="6dp"
+        app:strokeColor="#B3B997"
+        app:strokeWidth="2dp"
+        app:cardElevation="0dp"
+        app:layout_constraintTop_toBottomOf="@id/row_header"
+        app:layout_constraintBottom_toTopOf="@id/row_classwiz"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_weight="14">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/tvEquation"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="start|bottom"
+                android:text="9×5-12+4.4"
+                android:textColor="#1B1B1D"
+                android:textSize="24sp"
+                android:singleLine="true" />
+
+            <TextView
+                android:id="@+id/tvResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end|bottom"
+                android:text="37.4"
+                android:textColor="#1B1B1D"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:singleLine="true" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/row_classwiz"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text="CLASSWIZ"
+        android:textColor="#EEEEEE"
+        android:textSize="11sp"
+        android:gravity="end|center_vertical"
+        android:letterSpacing="0.2"
+        app:layout_constraintTop_toBottomOf="@id/row_display"
+        app:layout_constraintBottom_toTopOf="@id/row_nav"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_weight="3" />
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  ROW 4 — ON / HOME / D-Pad / Scroll arrows     -->
+    <!--  weight 11                                      -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/row_nav"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toBottomOf="@id/row_classwiz"
+        app:layout_constraintBottom_toTopOf="@id/row_shift"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_weight="11">
+
+        <!-- ON & SETTINGS -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.2"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <!-- ON -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+                <TextView 
+                    android:layout_width="wrap_content" 
+                    android:layout_height="wrap_content" 
+                    android:text="ON" 
+                    android:textColor="#FFF" 
+                    android:textSize="9sp" />
+                <com.google.android.material.button.MaterialButton
+                    android:layout_weight="1" 
+                    android:layout_width="match_parent" 
+                    android:layout_height="match_parent" 
+                    android:text="" 
+                    app:cornerRadius="50dp" 
+                    app:backgroundTint="#242628" 
+                    android:insetTop="0dp" 
+                    android:insetBottom="0dp" 
+                    android:insetLeft="0dp" 
+                    android:insetRight="0dp" 
+                    android:minWidth="0dp" 
+                    android:minHeight="0dp" 
+                    android:padding="0dp" 
+                    android:layout_margin="2dp" />
+            </LinearLayout>
+
+            <!-- SETTINGS -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+                <TextView 
+                    android:layout_width="wrap_content" 
+                    android:layout_height="wrap_content" 
+                    android:text="SETTINGS" 
+                    android:textColor="#FFF" 
+                    android:textSize="8sp" />
+                <com.google.android.material.button.MaterialButton
+                    android:layout_weight="1" 
+                    android:layout_width="match_parent" 
+                    android:layout_height="match_parent" 
+                    android:text="⚙" 
+                    android:textColor="#FFF" 
+                    app:cornerRadius="50dp" 
+                    app:backgroundTint="#242628" 
+                    android:insetTop="0dp" 
+                    android:insetBottom="0dp" 
+                    android:insetLeft="0dp" 
+                    android:insetRight="0dp" 
+                    android:minWidth="0dp" 
+                    android:minHeight="0dp" 
+                    android:padding="0dp" 
+                    android:layout_margin="2dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- HOME & UNDO -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.2"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <!-- HOME -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+                <TextView 
+                    android:layout_width="wrap_content" 
+                    android:layout_height="wrap_content" 
+                    android:text="HOME" 
+                    android:textColor="#FFF" 
+                    android:textSize="9sp" />
+                <com.google.android.material.button.MaterialButton
+                    android:layout_weight="1" 
+                    android:layout_width="match_parent" 
+                    android:layout_height="match_parent" 
+                    android:text="⌂" 
+                    android:textColor="#FFF" 
+                    app:cornerRadius="50dp" 
+                    app:backgroundTint="#242628" 
+                    android:insetTop="0dp" 
+                    android:insetBottom="0dp" 
+                    android:insetLeft="0dp" 
+                    android:insetRight="0dp" 
+                    android:minWidth="0dp" 
+                    android:minHeight="0dp" 
+                    android:padding="0dp" 
+                    android:layout_margin="2dp" />
+            </LinearLayout>
+
+            <!-- UNDO -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+                <TextView 
+                    android:layout_width="wrap_content" 
+                    android:layout_height="wrap_content" 
+                    android:text="return"
+                    android:textColor="#FFF" 
+                    android:textSize="9sp" />
+                <com.google.android.material.button.MaterialButton
+                    android:layout_weight="1" 
+                    android:layout_width="match_parent" 
+                    android:layout_height="match_parent" 
+                    android:text="↩" 
+                    android:textColor="#FFF" 
+                    app:cornerRadius="50dp" 
+                    app:backgroundTint="#242628" 
+                    android:insetTop="0dp" 
+                    android:insetBottom="0dp" 
+                    android:insetLeft="0dp" 
+                    android:insetRight="0dp" 
+                    android:minWidth="0dp" 
+                    android:minHeight="0dp" 
+                    android:padding="0dp" 
+                    android:layout_margin="2dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Spacer -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.4" />
+
+        <!-- D-Pad (RelativeLayout keeps the cross shape) -->
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="2">
+
+            <!-- Up -->
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_centerHorizontal="true"
+                android:layout_alignParentTop="true"
+                app:cornerRadius="16dp"
+                app:backgroundTint="#242628"
+                android:text="∧"
+                android:textColor="#FFF"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp" />
+
+            <!-- Left -->
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true"
+                app:cornerRadius="16dp"
+                app:backgroundTint="#242628"
+                android:text="&lt;"
+                android:textColor="#FFF"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp" />
+
+            <!-- OK -->
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_centerInParent="true"
+                app:cornerRadius="16dp"
+                app:backgroundTint="#242628"
+                android:text="OK"
+                android:textColor="#FFF"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp" />
+
+            <!-- Right -->
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                app:cornerRadius="16dp"
+                app:backgroundTint="#242628"
+                android:text="&gt;"
+                android:textColor="#FFF"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp" />
+
+            <!-- Down -->
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_centerHorizontal="true"
+                android:layout_alignParentBottom="true"
+                app:cornerRadius="16dp"
+                app:backgroundTint="#242628"
+                android:text="v"
+                android:textColor="#FFF"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp" />
+        </RelativeLayout>
+
+        <!-- Spacer -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.4" />
+
+        <!-- Scroll Up / Down arrows -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                app:cornerRadius="50dp"
+                app:backgroundTint="#242628"
+                android:text="∧"
+                android:textColor="#FFF"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:layout_margin="3dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                app:cornerRadius="50dp"
+                app:backgroundTint="#242628"
+                android:text="v"
+                android:textColor="#FFF"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:layout_margin="3dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  ROW 5 — SHIFT / VARIABLE / FUNCTION / CATALOG / TOOLS -->
+    <!--  weight 8                                       -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/row_shift"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toBottomOf="@id/row_nav"
+        app:layout_constraintBottom_toTopOf="@id/row_math1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_weight="8">
+
+        <!-- SHIFT (gold) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SHIFT"
+                android:textColor="#BEA05E"
+                android:textSize="9sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:text="↑"
+                android:textStyle="bold"
+                android:textSize="25sp"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                app:cornerRadius="50dp"
+                app:backgroundTint="#BEA05E"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:layout_margin="3dp" />
+        </LinearLayout>
+
+        <!-- VARIABLE -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="VARIABLE"
+                android:textColor="#FFF"
+                android:textSize="8sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                app:cornerRadius="50dp"
+                app:backgroundTint="#242628"
+                android:text="x"
+                android:textColor="#FFF"
+                android:textAllCaps="false"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:layout_margin="3dp" />
+        </LinearLayout>
+
+        <!-- FUNCTION -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FUNCTION"
+                android:textColor="#FFF"
+                android:textSize="8sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                app:cornerRadius="50dp"
+                app:backgroundTint="#242628"
+                android:text="f(x)"
+                android:textColor="#FFF"
+                android:textAllCaps="false"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:layout_margin="3dp" />
+        </LinearLayout>
+
+        <!-- CATALOG -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CATALOG"
+                android:textColor="#FFF"
+                android:textSize="8sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                app:cornerRadius="50dp"
+                app:backgroundTint="#242628"
+                android:text="[C]"
+                android:textColor="#FFF"
+                android:textAllCaps="false"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:layout_margin="3dp" />
+        </LinearLayout>
+
+        <!-- TOOLS -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TOOLS"
+                android:textColor="#FFF"
+                android:textSize="8sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                app:cornerRadius="50dp"
+                app:backgroundTint="#242628"
+                android:text="..."
+                android:textColor="#FFF"
+                android:textAllCaps="false"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:layout_margin="3dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  ROW 6 — Math Operators Row 1                  -->
+    <!--  x / ^ / √ / x² / log / ln   weight 8          -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/row_math1"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/row_shift"
+        app:layout_constraintBottom_toTopOf="@id/row_math2"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_weight="8">
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="x"
+            android:textColor="#FFF"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="3dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="■/□"
+            android:textColor="#FFF"
+            android:textAllCaps="false"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="3dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="√■"
+            android:textColor="#FFF"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="3dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="■²"
+            android:textColor="#FFF"
+            android:textAllCaps="false"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="3dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="■^■"
+            android:textColor="#FFF"
+            android:textAllCaps="false"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="3dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="log_■(■)"
+            android:textColor="#FFF"
+            android:textAllCaps="false"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="3dp" />
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  ROW 7 — Math Operators Row 2                  -->
+    <!--  Ans / sin / cos / tan / ( / )   weight 8       -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/row_math2"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/row_math1"
+        app:layout_constraintBottom_toTopOf="@id/row_789"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_weight="8">
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="Ans"
+            android:textColor="#FFF"
+            android:textSize="12sp"
+            android:textAllCaps="false"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="3dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="sin"
+            android:textColor="#FFF"
+            android:textSize="12sp"
+            android:textAllCaps="false"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="3dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="cos"
+            android:textColor="#FFF"
+            android:textSize="12sp"
+            android:textAllCaps="false"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="3dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="tan"
+            android:textColor="#FFF"
+            android:textSize="12sp"
+            android:textAllCaps="false"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="3dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="("
+            android:textColor="#FFF"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="3dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text=")"
+            android:textColor="#FFF"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="3dp" />
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  ROW 8 — 7 / 8 / 9 / DEL / AC   weight 9       -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/row_789"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/row_math2"
+        app:layout_constraintBottom_toTopOf="@id/row_456"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_weight="9">
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#3B4146"
+            android:text="7"
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#3B4146"
+            android:text="8"
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#3B4146"
+            android:text="9"
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="⌫"
+            android:textColor="#FFF"
+            android:textSize="13sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="AC"
+            android:textColor="#FFF"
+            android:textSize="14sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  ROW 9 — 4 / 5 / 6 / × / ÷   weight 9         -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/row_456"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/row_789"
+        app:layout_constraintBottom_toTopOf="@id/row_123"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_weight="9">
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#3B4146"
+            android:text="4"
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#3B4146"
+            android:text="5"
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#3B4146"
+            android:text="6"
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="×"
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="÷"
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  ROW 10 — 1 / 2 / 3 / + / -   weight 9         -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/row_123"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/row_456"
+        app:layout_constraintBottom_toTopOf="@id/row_0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_weight="9">
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#3B4146"
+            android:text="1"
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#3B4146"
+            android:text="2"
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#3B4146"
+            android:text="3"
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="+"
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="-"
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:id="@+id/row_0"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/row_123"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_weight="9">
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#3B4146"
+            android:text="0"
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#3B4146"
+            android:text="."
+            android:textColor="#FFF"
+            android:textSize="18sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="×10ˣ"
+            android:textColor="#FFF"
+            android:textSize="11sp"
+            android:textAllCaps="false"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="FORMAT"
+            android:textColor="#FFF"
+            android:textSize="9sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:cornerRadius="50dp"
+            app:backgroundTint="#242628"
+            android:text="EXE"
+            android:textColor="#FFF"
+            android:textSize="14sp"
+            android:insetTop="0dp" android:insetBottom="0dp"
+            android:insetLeft="0dp" android:insetRight="0dp"
+            android:minWidth="0dp" android:minHeight="0dp"
+            android:padding="0dp" android:layout_margin="4dp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
