@@ -1,17 +1,35 @@
 package com.example.calcui;
-
 import android.app.Activity;
+import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
 import android.widget.TextView;
 import com.google.android.material.button.MaterialButton;
+import net.objecthunter.exp4j.Expression;
+import net.objecthunter.exp4j.ExpressionBuilder;
+import net.objecthunter.exp4j.operator.Operator;
+import org.apache.commons.math3.fraction.Fraction;
+import org.apache.commons.math3.util.CombinatoricsUtils;
+import java.util.ArrayList;
 
 public class MainActivity extends Activity {
 
-    private TextView tvEquation;
-    private TextView tvResult;
-    private StringBuilder equation = new StringBuilder();
+    TextView tvEquation;
+    TextView tvResult;
+    StringBuilder equation = new StringBuilder();
+    boolean isShiftOn = false;
+    
+    static ArrayList<String> historyEquations = new ArrayList<>();
+    static ArrayList<String> historyResults = new ArrayList<>();
+    int historyIndex = -1;
+
+    MaterialButton btnOn,btnSettingsIcon, btnHome, btnReturn, btnUp, btnLeft, btnOk,
+            btnRight, btnDown, btnUp2, btnDown2, btnShift, btnVarX, btnFunction,
+            btnCatalog, btnTools, btnX2, btnFraction, btnSqrt, btnSquare, btnPower, btnLogBase,
+            btnAns, btnSin, btnCos, btnTan, btnOpenParen, btnCloseParen,btn7, btn8, btn9,
+            btnDel, btnAc,btn4, btn5, btn6, btnMultiply, btnDivide,btn1, btn2, btn3,
+            btnPlus, btnMinus,btn0, btnDot, btnExp, btnFormat, btnExe;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,190 +42,248 @@ public class MainActivity extends Activity {
         tvEquation.setText("0");
         tvResult.setText("0");
 
-        setupButtons(findViewById(android.R.id.content));
+
+
+
+        btnOn = findViewById(R.id.btn_on);
+        btnSettingsIcon = findViewById(R.id.btn_setting);
+        btnHome = findViewById(R.id.btn_home);
+        btnReturn = findViewById(R.id.btn_return);
+        
+        btnUp = findViewById(R.id.btn_up);
+        btnLeft = findViewById(R.id.btn_left);
+        btnOk = findViewById(R.id.btn_ok);
+        btnRight = findViewById(R.id.btn_right);
+        btnDown = findViewById(R.id.btn_down);
+        btnUp2 = findViewById(R.id.btn_up2);
+        btnDown2 = findViewById(R.id.btn_down2);
+        
+        btnShift = findViewById(R.id.btn_shift);
+        btnVarX = findViewById(R.id.btn_var_x);
+        btnFunction = findViewById(R.id.btn_fx);
+        btnCatalog = findViewById(R.id.btn_catalog);
+        btnTools = findViewById(R.id.btn_tools);
+        btnX2 = findViewById(R.id.btn_x_2);
+        
+        btnFraction = findViewById(R.id.btn_fraction);
+        btnSqrt = findViewById(R.id.btn_sqrt);
+        btnSquare = findViewById(R.id.btn_square);
+        btnPower = findViewById(R.id.btn_power);
+        btnLogBase = findViewById(R.id.btn_log_base);
+        
+        btnAns = findViewById(R.id.btn_ans);
+        btnSin = findViewById(R.id.btn_sin);
+        btnCos = findViewById(R.id.btn_cos);
+        btnTan = findViewById(R.id.btn_tan);
+        btnOpenParen = findViewById(R.id.btn_open_paren);
+        btnCloseParen = findViewById(R.id.btn_close_paren);
+        
+        btn7 = findViewById(R.id.btn_7);
+        btn8 = findViewById(R.id.btn_8);
+        btn9 = findViewById(R.id.btn_9);
+        btnDel = findViewById(R.id.btn_del);
+        btnAc = findViewById(R.id.btn_ac);
+        
+        btn4 = findViewById(R.id.btn_4);
+        btn5 = findViewById(R.id.btn_5);
+        btn6 = findViewById(R.id.btn_6);
+        btnMultiply = findViewById(R.id.btn_multiply);
+        btnDivide = findViewById(R.id.btn_divide);
+        
+        btn1 = findViewById(R.id.btn_1);
+        btn2 = findViewById(R.id.btn_2);
+        btn3 = findViewById(R.id.btn_3);
+        btnPlus = findViewById(R.id.btn_plus);
+        btnMinus = findViewById(R.id.btn_minus);
+        
+        btn0 = findViewById(R.id.btn_0);
+        btnDot = findViewById(R.id.btn_dot);
+        btnExp = findViewById(R.id.btn_exp);
+        btnFormat = findViewById(R.id.btn_format);
+        btnExe = findViewById(R.id.btn_exe);
+
+        setupListeners();
     }
 
-    private void setupButtons(View view) {
-        if (view instanceof MaterialButton) {
-            MaterialButton button = (MaterialButton) view;
-            button.setOnClickListener(v -> onButtonClick(button.getText().toString()));
-        } else if (view instanceof ViewGroup) {
-            ViewGroup group = (ViewGroup) view;
-            for (int i = 0; i < group.getChildCount(); i++) {
-                setupButtons(group.getChildAt(i));
+    private void setupListeners() {
+        MaterialButton[] standardButtons = {
+            btn7, btn8, btn9, btn4, btn5, btn6, btn1, btn2, btn3, btn0,
+            btnDot, btnPlus, btnMinus, btnMultiply, btnDivide,
+            btnOpenParen, btnCloseParen, btnFraction, btnSqrt, btnSquare, btnPower, btnLogBase,
+            btnAns, btnSin, btnCos, btnTan, btnExp, btnVarX, btnX2, btnFunction, btnCatalog, btnOn, btnAc, btnExe, btnDel, btnFormat
+        };
+
+        for (MaterialButton btn : standardButtons) {
+            if (btn != null) {
+                btn.setOnClickListener(v -> onButtonClick(btn.getText().toString()));
             }
         }
+
+        btnShift.setOnClickListener(v -> {
+            isShiftOn = !isShiftOn;
+            btnVarX.setText(isShiftOn ? "ln" : "e");
+            btnSqrt.setText(isShiftOn ? "■√■" : "√■");
+            btnSquare.setText(isShiftOn ? "■³" : "■²");
+            btnSin.setText(isShiftOn ? "sin⁻¹" : "sin");
+            btnCos.setText(isShiftOn ? "cos⁻¹" : "cos");
+            btnTan.setText(isShiftOn ? "tan⁻¹" : "tan");
+        });
+
+        btnUp2.setOnClickListener(v -> {
+            if (historyIndex > 0) {
+                historyIndex--;
+                equation = new StringBuilder(historyEquations.get(historyIndex));
+                tvEquation.setText(equation.toString());
+                tvResult.setText(historyResults.get(historyIndex));
+            }
+        });
+
+        btnDown2.setOnClickListener(v -> {
+            if (historyIndex < historyEquations.size() - 1) {
+                historyIndex++;
+                equation = new StringBuilder(historyEquations.get(historyIndex));
+                tvEquation.setText(equation.toString());
+                tvResult.setText(historyResults.get(historyIndex));
+            } else {
+                historyIndex = historyEquations.size();
+                equation = new StringBuilder();
+                tvEquation.setText("0");
+                tvResult.setText("0");
+            }
+        });
+    }
+    void formatResult(String result) {
+
+            if (result.contains("/")) {
+                String[] p = result.split("/");
+                double dec = Double.parseDouble(p[0]) / Double.parseDouble(p[1]);
+                if (dec == (long) dec) tvResult.setText(String.valueOf((long) dec));
+                else tvResult.setText(String.valueOf(dec));
+            } else {
+                double dec = Double.parseDouble(result);
+                if (dec == (long) dec) return;
+                Fraction fraction = new Fraction(dec, 1.0E-6, 100);
+                tvResult.setText(fraction.getNumerator() + "/" + fraction.getDenominator());
+            }
     }
 
     private void onButtonClick(String text) {
         if (text == null || text.trim().isEmpty()) return;
 
-        switch (text) {
-            case "AC":
+
+        if (text.equals("ტ")) {
+            if (tvResult.getText().toString().isEmpty()) {
                 equation.setLength(0);
                 tvEquation.setText("0");
                 tvResult.setText("0");
-                return;
-            case "⌫":
-                if (equation.length() > 0) {
-                    equation.deleteCharAt(equation.length() - 1);
-                    tvEquation.setText(equation.toString());
-                }
-                return;
-            case "EXE":
-            case "=":
-                calculateResult();
-                return;
-            case "■/□":
-                equation.append("/");
-                break;
-            case "√■":
-                equation.append("√(");
-                break;
-            case "■²":
-                equation.append("^2");
-                break;
-            case "■^■":
-                equation.append("^");
-                break;
-            case "log_■(■)":
-                equation.append("log(");
-                break;
-            case "sin":
-            case "cos":
-            case "tan":
-            case "log":
-            case "ln":
-                equation.append(text).append("(");
-                break;
-            case "×10ˣ":
-                equation.append("*10^");
-                break;
-            case "ON":
-            case "HOME":
-            case "SETTINGS":
-            case "⚙":
-            case "⌂":
-            case "↩":
-            case "∧":
-            case "v":
-            case "<":
-            case ">":
-            case "OK":
-            case "SHIFT":
-            case "VARIABLE":
-            case "FUNCTION":
-            case "CATALOG":
-            case "TOOLS":
-            case "FORMAT":
-            case "...":
-            case "[C]":
-            case "f(x)":
-            case "Ans":
-            case "return":
-                // Ignore navigation/command buttons for formula
-                return;
-            default:
-                // Digits, basic operators (+, -, x, /)
-                equation.append(text);
-                break;
+            } else {
+                equation.setLength(0);
+                tvEquation.setText("");
+                tvEquation.setHint("");
+                tvResult.setText("");
+            }
+            return;
         }
+
+        if (tvResult.getText().toString().isEmpty()) {
+            return;
+        }
+
+        if (text.equals("FORMAT")) {
+            formatResult(tvResult.getText().toString());
+            return;
+        } else if (text.equals("AC")) {
+            historyIndex = historyEquations.size();
+            equation = new StringBuilder();
+            tvEquation.setText("0");
+            tvResult.setText("0");
+            return;
+        } else if (text.equals("⌫")) {
+            if (equation.length() > 0) {
+                equation.deleteCharAt(equation.length() - 1);
+            }
+            if (equation.length() == 0) {
+                tvEquation.setText("0");
+                tvResult.setText("0");
+                return;
+            }
+        } else if (text.equals("EXE")) {
+            calculateResult();
+            return;
+        } else if (text.equals("■/□")) {
+            equation.append("/");
+        } else if (text.equals("√■")) {
+            equation.append("√(");
+        } else if (text.equals("■√■")) {
+            equation.append("x√");
+        } else if (text.equals("■²")) {
+            equation.append("^2");
+        } else if (text.equals("■³")) {
+            equation.append("^3");
+        } else if (text.equals("■^■")) {
+            equation.append("^");
+        } else if (text.equals("log(■)")) {
+            equation.append("log(");
+        } else if (text.equals("sin") || text.equals("cos") || text.equals("tan") || text.equals("log") || text.equals("ln") ||
+                   text.equals("sin⁻¹") || text.equals("cos⁻¹") || text.equals("tan⁻¹")) {
+            equation.append(text).append("(");
+        } else if (text.equals("×10ˣ")) {
+            equation.append("*10^");
+        } else {
+
+            equation.append(text);
+        }
+
         tvEquation.setText(equation.toString());
     }
 
     private void calculateResult() {
         if (equation.length() == 0) return;
+        
         try {
-            // Replace display symbols with math operators
+            SharedPreferences prefs = getSharedPreferences("CalculatorPrefs", MODE_PRIVATE);
+            double ansValue = 0;
+            try {
+                ansValue = Double.parseDouble(prefs.getString("ans", "0"));
+            } catch (NumberFormatException ex) {
+                ansValue = 0;
+            }
             String expr = equation.toString()
                     .replace("×", "*")
-                    .replace("÷", "/");
-            double res = eval(expr);
-            
-            // Format to remove trailing .0 if integer
-            if(res == (long) res) {
-                tvResult.setText(String.format("%d", (long)res));
+                    .replace("÷", "/")
+                    .replace("log(", "log10(")
+                    .replace("ln(", "log(")
+                    .replace("sin⁻¹(", "asin(")
+                    .replace("cos⁻¹(", "acos(")
+                    .replace("tan⁻¹(", "atan(")
+                    .replace("mod", "%")
+                    .replace("x√", "$")
+                    .replace("√", "sqrt")
+                    .replace("nPr", "#")
+                    .replace("nCr", "&");
+            Expression expression = new ExpressionBuilder(expr)
+                    .variables("Ans")
+                    .operator(
+                        new Operator("$", 2, true, Operator.PRECEDENCE_POWER) { public double apply(double... a) { return Math.pow(a[1], 1.0 / a[0]); } },
+                        new Operator("#", 2, true, Operator.PRECEDENCE_POWER) { public double apply(double... a) { return CombinatoricsUtils.factorialDouble((int)a[0]) / CombinatoricsUtils.factorialDouble((int)(a[0] - a[1])); } },
+                        new Operator("&", 2, true, Operator.PRECEDENCE_POWER) { public double apply(double... a) { return CombinatoricsUtils.binomialCoefficientDouble((int)a[0], (int)a[1]); } }
+                    )
+                    .build()
+                    .setVariable("Ans", ansValue);
+            double res = expression.evaluate();
+            String formattedRes;
+            if (res == (long) res) {
+                formattedRes = String.valueOf((long) res);
             } else {
-                tvResult.setText(String.format("%s", res));
+                formattedRes = String.valueOf(res);
             }
+            historyEquations.add(equation.toString());
+            historyResults.add(formattedRes);
+            historyIndex = historyEquations.size();
+            prefs.edit().putString("ans", formattedRes).apply();
+            tvResult.setText(formattedRes);
         } catch (Exception e) {
             tvResult.setText("Error");
         }
-    }
-
-    public static double eval(final String str) {
-        return new Object() {
-            int pos = -1, ch;
-
-            void nextChar() {
-                ch = (++pos < str.length()) ? str.charAt(pos) : -1;
-            }
-
-            boolean eat(int charToEat) {
-                while (ch == ' ') nextChar();
-                if (ch == charToEat) {
-                    nextChar();
-                    return true;
-                }
-                return false;
-            }
-
-            double parse() {
-                nextChar();
-                double x = parseExpression();
-                if (pos < str.length()) throw new RuntimeException("Unexpected: " + (char)ch);
-                return x;
-            }
-
-            double parseExpression() {
-                double x = parseTerm();
-                for (;;) {
-                    if      (eat('+')) x += parseTerm(); // addition
-                    else if (eat('-')) x -= parseTerm(); // subtraction
-                    else return x;
-                }
-            }
-
-            double parseTerm() {
-                double x = parseFactor();
-                for (;;) {
-                    if      (eat('*')) x *= parseFactor(); // multiplication
-                    else if (eat('/')) x /= parseFactor(); // division
-                    else return x;
-                }
-            }
-
-            double parseFactor() {
-                if (eat('+')) return parseFactor(); // unary plus
-                if (eat('-')) return -parseFactor(); // unary minus
-
-                double x;
-                int startPos = this.pos;
-                if (eat('(')) { // parentheses
-                    x = parseExpression();
-                    eat(')');
-                } else if ((ch >= '0' && ch <= '9') || ch == '.') { // numbers
-                    while ((ch >= '0' && ch <= '9') || ch == '.') nextChar();
-                    x = Double.parseDouble(str.substring(startPos, this.pos));
-                } else if ((ch >= 'a' && ch <= 'z') || ch == '√') { // functions
-                    while ((ch >= 'a' && ch <= 'z') || ch == '√') nextChar();
-                    String func = str.substring(startPos, this.pos);
-                    x = parseFactor();
-                    if (func.equals("sqrt") || func.equals("√")) x = Math.sqrt(x);
-                    else if (func.equals("sin")) x = Math.sin(Math.toRadians(x));
-                    else if (func.equals("cos")) x = Math.cos(Math.toRadians(x));
-                    else if (func.equals("tan")) x = Math.tan(Math.toRadians(x));
-                    else if (func.equals("log")) x = Math.log10(x);
-                    else if (func.equals("ln")) x = Math.log(x);
-                    else throw new RuntimeException("Unknown function: " + func);
-                } else {
-                    throw new RuntimeException("Unexpected: " + (char)ch);
-                }
-
-                if (eat('^')) x = Math.pow(x, parseFactor()); // exponentiation
-
-                return x;
-            }
-        }.parse();
     }
 }
