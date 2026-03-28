@@ -1,9 +1,8 @@
 package com.example.calcui;
 import android.app.Activity;
 import android.content.SharedPreferences;
-import android.content.res.ColorStateList;
-import android.graphics.Color;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.TextView;
 import com.google.android.material.button.MaterialButton;
 import net.objecthunter.exp4j.Expression;
@@ -106,19 +105,306 @@ public class MainActivity extends Activity {
     }
 
     private void setupListeners() {
-        MaterialButton[] standardButtons = {
-            btn7, btn8, btn9, btn4, btn5, btn6, btn1, btn2, btn3, btn0,
-            btnDot, btnPlus, btnMinus, btnMultiply, btnDivide,
-            btnOpenParen, btnCloseParen, btnFraction, btnSqrt, btnSquare, btnPower, btnLogBase,
-            btnAns, btnSin, btnCos, btnTan, btnExp, btnVarX, btnX2, btnFunction, btnCatalog, btnOn, btnAc, btnExe, btnDel, btnFormat
-        };
-
-        for (MaterialButton btn : standardButtons) {
-            if (btn != null) {
-                btn.setOnClickListener(v -> onButtonClick(btn.getText().toString()));
+        //numbers
+        btn0.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("0");
+                tvEquation.setText(equation.toString());
             }
-        }
+        });
 
+        btn1.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("1");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btn2.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("2");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btn3.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("3");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btn4.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("4");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btn5.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("5");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btn6.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("6");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btn7.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("7");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btn8.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("8");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btn9.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("9");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        //operations
+        btnDot.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append(".");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnPlus.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("+");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnMinus.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("-");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnMultiply.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("×");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnDivide.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("÷");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnOpenParen.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("(");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnCloseParen.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append(")");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnFraction.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("/");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnPower.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("^");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnLogBase.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("log(");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnAns.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("Ans");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnExp.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append("*10^");
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        //shift buttons
+        btnSqrt.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (isShiftOn) {
+                    equation.append("x√");
+                } else {
+                    equation.append("√(");
+                    equation.append("√(");
+                }
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnSquare.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (isShiftOn) {
+                    equation.append("^3");
+                } else {
+                    equation.append("^2");
+                }
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnSin.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (isShiftOn) {
+                    equation.append("sin⁻¹(");
+                } else {
+                    equation.append("sin(");
+                }
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnCos.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (isShiftOn) {
+                    equation.append("cos⁻¹(");
+                } else {
+                    equation.append("cos(");
+                }
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnTan.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (isShiftOn) {
+                    equation.append("tan⁻¹(");
+                } else {
+                    equation.append("tan(");
+                }
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnVarX.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (isShiftOn) {
+                    equation.append("ln(");
+                } else {
+                    equation.append("e");
+                }
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        //other functions
+        btnX2.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append(btnX2.getText().toString());
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnFunction.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append(btnFunction.getText().toString());
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        btnCatalog.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                equation.append(btnCatalog.getText().toString());
+                tvEquation.setText(equation.toString());
+            }
+        });
+
+        //actions
+        btnAc.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                historyIndex = historyEquations.size();
+                equation = new StringBuilder();
+                tvEquation.setText("0");
+                tvResult.setText("0");
+            }
+        });
+
+        btnDel.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (equation.length() > 0) {
+                    equation.deleteCharAt(equation.length() - 1);
+                }
+                if (equation.length() == 0) {
+                    tvEquation.setText("0");
+                    tvResult.setText("0");
+                } else {
+                    tvEquation.setText(equation.toString());
+                }
+            }
+        });
+
+        btnExe.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                calculateResult();
+            }
+        });
+
+        btnFormat.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (!tvResult.getText().toString().isEmpty()) {
+                    formatResult(tvResult.getText().toString());
+                }
+            }
+        });
+
+        btnOn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (tvResult.getText().toString().isEmpty()) {
+                    equation.setLength(0);
+                    tvEquation.setText("0");
+                    tvResult.setText("0");
+                } else {
+                    equation.setLength(0);
+                    tvEquation.setText("");
+                    tvEquation.setHint("");
+                    tvResult.setText("");
+                }
+            }
+        });
+
+        // Shift and Navigation buttons
         btnShift.setOnClickListener(v -> {
             isShiftOn = !isShiftOn;
             btnVarX.setText(isShiftOn ? "ln" : "e");
@@ -154,89 +440,18 @@ public class MainActivity extends Activity {
     }
     void formatResult(String result) {
 
-            if (result.contains("/")) {
-                String[] p = result.split("/");
-                double dec = Double.parseDouble(p[0]) / Double.parseDouble(p[1]);
-                if (dec == (long) dec) tvResult.setText(String.valueOf((long) dec));
-                else tvResult.setText(String.valueOf(dec));
-            } else {
-                double dec = Double.parseDouble(result);
-                if (dec == (long) dec) return;
-                Fraction fraction = new Fraction(dec, 1.0E-6, 100);
-                tvResult.setText(fraction.getNumerator() + "/" + fraction.getDenominator());
-            }
-    }
-
-    private void onButtonClick(String text) {
-        if (text == null || text.trim().isEmpty()) return;
-
-
-        if (text.equals("ტ")) {
-            if (tvResult.getText().toString().isEmpty()) {
-                equation.setLength(0);
-                tvEquation.setText("0");
-                tvResult.setText("0");
-            } else {
-                equation.setLength(0);
-                tvEquation.setText("");
-                tvEquation.setHint("");
-                tvResult.setText("");
-            }
-            return;
-        }
-
-        if (tvResult.getText().toString().isEmpty()) {
-            return;
-        }
-
-        if (text.equals("FORMAT")) {
-            formatResult(tvResult.getText().toString());
-            return;
-        } else if (text.equals("AC")) {
-            historyIndex = historyEquations.size();
-            equation = new StringBuilder();
-            tvEquation.setText("0");
-            tvResult.setText("0");
-            return;
-        } else if (text.equals("⌫")) {
-            if (equation.length() > 0) {
-                equation.deleteCharAt(equation.length() - 1);
-            }
-            if (equation.length() == 0) {
-                tvEquation.setText("0");
-                tvResult.setText("0");
-                return;
-            }
-        } else if (text.equals("EXE")) {
-            calculateResult();
-            return;
-        } else if (text.equals("■/□")) {
-            equation.append("/");
-        } else if (text.equals("√■")) {
-            equation.append("√(");
-        } else if (text.equals("■√■")) {
-            equation.append("x√");
-        } else if (text.equals("■²")) {
-            equation.append("^2");
-        } else if (text.equals("■³")) {
-            equation.append("^3");
-        } else if (text.equals("■^■")) {
-            equation.append("^");
-        } else if (text.equals("log(■)")) {
-            equation.append("log(");
-        } else if (text.equals("sin") || text.equals("cos") || text.equals("tan") || text.equals("log") || text.equals("ln") ||
-                   text.equals("sin⁻¹") || text.equals("cos⁻¹") || text.equals("tan⁻¹")) {
-            equation.append(text).append("(");
-        } else if (text.equals("×10ˣ")) {
-            equation.append("*10^");
+        if (result.contains("/")) {
+            String[] p = result.split("/");
+            double dec = Double.parseDouble(p[0]) / Double.parseDouble(p[1]);
+            if (dec == (long) dec) tvResult.setText(String.valueOf((long) dec));
+            else tvResult.setText(String.valueOf(dec));
         } else {
-
-            equation.append(text);
+            double dec = Double.parseDouble(result);
+            if (dec == (long) dec) return;
+            Fraction fraction = new Fraction(dec, 1.0E-6, 100);
+            tvResult.setText(fraction.getNumerator() + "/" + fraction.getDenominator());
         }
-
-        tvEquation.setText(equation.toString());
     }
-
     private void calculateResult() {
         if (equation.length() == 0) return;
         
