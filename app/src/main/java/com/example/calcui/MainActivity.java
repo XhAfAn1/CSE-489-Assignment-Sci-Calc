@@ -11,14 +11,17 @@ import net.objecthunter.exp4j.operator.Operator;
 import org.apache.commons.math3.fraction.Fraction;
 import org.apache.commons.math3.util.CombinatoricsUtils;
 import java.util.ArrayList;
+import net.objecthunter.exp4j.function.Function;
 
 public class MainActivity extends Activity {
 
     TextView tvEquation;
     TextView tvResult;
+    TextView tvModeIndicator;
+    TextView tvAngleModeIndicator;
+    boolean isRadian = false;
     StringBuilder equation = new StringBuilder();
     boolean isShiftOn = false;
-    
     static ArrayList<String> historyEquations = new ArrayList<>();
     static ArrayList<String> historyResults = new ArrayList<>();
     int historyIndex = -1;
@@ -37,9 +40,13 @@ public class MainActivity extends Activity {
 
         tvEquation = findViewById(R.id.tvEquation);
         tvResult = findViewById(R.id.tvResult);
+        tvModeIndicator = findViewById(R.id.tvModeIndicator);
+        tvAngleModeIndicator = findViewById(R.id.tvAngleModeIndicator);
 
         tvEquation.setText("0");
         tvResult.setText("0");
+        tvModeIndicator.setText("Decimal");
+        tvAngleModeIndicator.setText("Degree");
 
 
 
@@ -55,8 +62,8 @@ public class MainActivity extends Activity {
         btnRight = findViewById(R.id.btn_right);
         btnDown = findViewById(R.id.btn_down);
         btnUp2 = findViewById(R.id.btn_up2);
-        btnDown2 = findViewById(R.id.btn_down2);
-        
+        btnDown2 = findViewById(R.id.btn_down2); 
+              
         btnShift = findViewById(R.id.btn_shift);
         btnVarX = findViewById(R.id.btn_var_x);
         btnFunction = findViewById(R.id.btn_fx);
@@ -101,10 +108,11 @@ public class MainActivity extends Activity {
         btnFormat = findViewById(R.id.btn_format);
         btnExe = findViewById(R.id.btn_exe);
 
-        setupListeners();
+        startlistening();
     }
 
-    private void setupListeners() {
+
+    private void startlistening() {
         //numbers
         btn0.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -268,7 +276,6 @@ public class MainActivity extends Activity {
                     equation.append("x√");
                 } else {
                     equation.append("√(");
-                    equation.append("√(");
                 }
                 tvEquation.setText(equation.toString());
             }
@@ -358,6 +365,8 @@ public class MainActivity extends Activity {
                 equation = new StringBuilder();
                 tvEquation.setText("0");
                 tvResult.setText("0");
+                tvModeIndicator.setText("Decimal");
+                tvAngleModeIndicator.setText(isRadian ? "Radian" : "Degree");
             }
         });
 
@@ -395,16 +404,25 @@ public class MainActivity extends Activity {
                     equation.setLength(0);
                     tvEquation.setText("0");
                     tvResult.setText("0");
+                    tvModeIndicator.setText("Decimal");
+                    tvAngleModeIndicator.setText(isRadian ? "Radian" : "Degree");
                 } else {
                     equation.setLength(0);
                     tvEquation.setText("");
                     tvEquation.setHint("");
                     tvResult.setText("");
+                    tvModeIndicator.setText("");
+                    tvAngleModeIndicator.setText("");
                 }
             }
         });
 
-        // Shift and Navigation buttons
+        //shift other buttons
+        btnSettingsIcon.setOnClickListener(v -> {
+            isRadian = !isRadian;
+            tvAngleModeIndicator.setText(isRadian ? "Radian" : "Degree");
+        });
+
         btnShift.setOnClickListener(v -> {
             isShiftOn = !isShiftOn;
             btnVarX.setText(isShiftOn ? "ln" : "e");
@@ -421,6 +439,11 @@ public class MainActivity extends Activity {
                 equation = new StringBuilder(historyEquations.get(historyIndex));
                 tvEquation.setText(equation.toString());
                 tvResult.setText(historyResults.get(historyIndex));
+                if (historyResults.get(historyIndex).contains("/")) {
+                    tvModeIndicator.setText("Fraction");
+                } else {
+                    tvModeIndicator.setText("Decimal");
+                }
             }
         });
 
@@ -430,11 +453,17 @@ public class MainActivity extends Activity {
                 equation = new StringBuilder(historyEquations.get(historyIndex));
                 tvEquation.setText(equation.toString());
                 tvResult.setText(historyResults.get(historyIndex));
+                if (historyResults.get(historyIndex).contains("/")) {
+                    tvModeIndicator.setText("Fraction");
+                } else {
+                    tvModeIndicator.setText("Decimal");
+                }
             } else {
                 historyIndex = historyEquations.size();
                 equation = new StringBuilder();
                 tvEquation.setText("0");
                 tvResult.setText("0");
+                tvModeIndicator.setText("Decimal");
             }
         });
     }
@@ -445,13 +474,16 @@ public class MainActivity extends Activity {
             double dec = Double.parseDouble(p[0]) / Double.parseDouble(p[1]);
             if (dec == (long) dec) tvResult.setText(String.valueOf((long) dec));
             else tvResult.setText(String.valueOf(dec));
+            tvModeIndicator.setText("Decimal");
         } else {
             double dec = Double.parseDouble(result);
             if (dec == (long) dec) return;
             Fraction fraction = new Fraction(dec, 1.0E-6, 100);
             tvResult.setText(fraction.getNumerator() + "/" + fraction.getDenominator());
+            tvModeIndicator.setText("Fraction");
         }
     }
+
     private void calculateResult() {
         if (equation.length() == 0) return;
         
@@ -468,16 +500,58 @@ public class MainActivity extends Activity {
                     .replace("÷", "/")
                     .replace("log(", "log10(")
                     .replace("ln(", "log(")
-                    .replace("sin⁻¹(", "asin(")
-                    .replace("cos⁻¹(", "acos(")
-                    .replace("tan⁻¹(", "atan(")
+                    .replace("sin⁻¹(", isRadian ? "asin(" : "asind(")
+                    .replace("cos⁻¹(", isRadian ? "acos(" : "acosd(")
+                    .replace("tan⁻¹(", isRadian ? "atan(" : "atand(")
+                    .replace("sin(", isRadian ? "sin(" : "sind(")
+                    .replace("cos(", isRadian ? "cos(" : "cosd(")
+                    .replace("tan(", isRadian ? "tan(" : "tand(")
                     .replace("mod", "%")
                     .replace("x√", "$")
                     .replace("√", "sqrt")
                     .replace("nPr", "#")
                     .replace("nCr", "&");
+            
+            Function sind = new Function("sind", 1) {
+                @Override
+                public double apply(double... args) {
+                    return Math.sin(Math.toRadians(args[0]));
+                }
+            };
+            Function cosd = new Function("cosd", 1) {
+                @Override
+                public double apply(double... args) {
+                    return Math.cos(Math.toRadians(args[0]));
+                }
+            };
+            Function tand = new Function("tand", 1) {
+                @Override
+                public double apply(double... args) {
+                    return Math.tan(Math.toRadians(args[0]));
+                }
+            };
+            Function asind = new Function("asind", 1) {
+                @Override
+                public double apply(double... args) {
+                    return Math.toDegrees(Math.asin(args[0]));
+                }
+            };
+            Function acosd = new Function("acosd", 1) {
+                @Override
+                public double apply(double... args) {
+                    return Math.toDegrees(Math.acos(args[0]));
+                }
+            };
+            Function atand = new Function("atand", 1) {
+                @Override
+                public double apply(double... args) {
+                    return Math.toDegrees(Math.atan(args[0]));
+                }
+            };
+
             Expression expression = new ExpressionBuilder(expr)
                     .variables("Ans")
+                    .functions(sind, cosd, tand, asind, acosd, atand)
                     .operator(
                         new Operator("$", 2, true, Operator.PRECEDENCE_POWER) { public double apply(double... a) { return Math.pow(a[1], 1.0 / a[0]); } },
                         new Operator("#", 2, true, Operator.PRECEDENCE_POWER) { public double apply(double... a) { return CombinatoricsUtils.factorialDouble((int)a[0]) / CombinatoricsUtils.factorialDouble((int)(a[0] - a[1])); } },
@@ -497,6 +571,7 @@ public class MainActivity extends Activity {
             historyIndex = historyEquations.size();
             prefs.edit().putString("ans", formattedRes).apply();
             tvResult.setText(formattedRes);
+            tvModeIndicator.setText("Decimal");
         } catch (Exception e) {
             tvResult.setText("Error");
         }
